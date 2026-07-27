@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Winner Reveal</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background:linear-gradient(135deg,#141E30,#243B55);
+    font-family:Arial,Helvetica,sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:white;
+}
+
+.container{
+    text-align:center;
+    background:rgba(255,255,255,0.08);
+    padding:40px;
+    border-radius:20px;
+    width:380px;
+    box-shadow:0 0 20px rgba(255,255,255,.2);
+}
+
+h1{
+    color:gold;
+}
+
+input{
+    width:90%;
+    padding:12px;
+    font-size:18px;
+    border-radius:8px;
+    border:none;
+    margin-top:15px;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    background:gold;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    background:orange;
+}
+
+#winner{
+    display:none;
+    margin-top:30px;
+    font-size:30px;
+    color:#00ff99;
+    font-weight:bold;
+}
+
+#loading{
+    display:none;
+    margin-top:20px;
+    font-size:20px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>🏆 Secret Winner Reveal 🏆</h1>
+
+<p>Enter Secret Code</p>
+
+<input type="password" id="code" value="FAMILY2026">
+
+<br>
+
+<button onclick="checkCode()">Reveal Winner</button>
+
+<div id="loading">
+Checking...
+<br><br>
+██████████
+</div>
+
+<div id="winner">
+🎉 Congratulations 🎉
+<br><br>
+🏆 Winner 🏆
+<br><br>
+<span id="winnerName">GOKUL</span>
+</div>
+
+</div>
+
+<script>
+
+function checkCode(){
+
+let code=document.getElementById("code").value;
+
+if(code=="FAMILY2026"){
+
+document.getElementById("loading").style.display="block";
+
+setTimeout(function(){
+
+document.getElementById("loading").style.display="none";
+document.getElementById("winner").style.display="block";
+
+},3000);
+
+}
+else{
+
+alert("Wrong Secret Code!");
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
